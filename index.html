@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clang-format in the browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+	<h1>clang-format <small id="version">読み込み中…</small></h1>
+	<label>言語
+		<select id="lang">
+			<option value="main.cpp">C++</option>
+			<option value="main.c">C</option>
+			<option value="main.java">Java</option>
+			<option value="main.js">JavaScript</option>
+			<option value="main.ts">TypeScript</option>
+			<option value="main.json">JSON</option>
+			<option value="main.m">Objective-C</option>
+			<option value="main.proto">Protobuf</option>
+			<option value="main.cs">C#</option>
+		</select>
+	</label>
+	<label>スタイル
+		<select id="style">
+			<option>LLVM</option>
+			<option>Google</option>
+			<option>Chromium</option>
+			<option>Mozilla</option>
+			<option>WebKit</option>
+			<option>Microsoft</option>
+			<option>GNU</option>
+			<option value="custom">カスタム (.clang-format)</option>
+		</select>
+	</label>
+	<label class="check"><input type="checkbox" id="auto" checked> 入力時に自動整形</label>
+	<button id="run" disabled>整形</button>
+	<button id="copy" disabled>結果をコピー</button>
+</header>
+<main>
+	<section>
+		<h2>入力</h2>
+		<textarea id="input" spellcheck="false"></textarea>
+	</section>
+	<section>
+		<h2>結果</h2>
+		<textarea id="output" spellcheck="false" readonly></textarea>
+	</section>
+	<section id="config-pane" hidden>
+		<h2>.clang-format</h2>
+		<textarea id="config" spellcheck="false"></textarea>
+	</section>
+</main>
+<footer id="status" role="status"></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
